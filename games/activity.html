@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KGWK2G7HZ2"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-KGWK2G7HZ2');
+    </script>
+
+    <!-- Basic -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity 18+ – Poredne Kartice za Zabavo | Avonci Tools</title>
+    <meta name="description" content="Spletne 18+ kartice za igro Activity s kupčki za 3, 4 in 5 točk ter izborom govora, risanja in pantomime.">
+    <meta name="robots" content="index, follow">
+
+    <!-- SEO keywords -->
+    <meta name="keywords" content="activity 18+, poredne kartice, party igra, govor risanje pantomima, avonci tools">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Activity 18+ – Poredne Kartice za Zabavo">
+    <meta property="og:description" content="Izberi kupček za 3, 4 ali 5 točk, izberi način ugibanja in igraj 18+ Activity brez ponavljanja kartic.">
+    <meta property="og:url" content="https://avonci.net/games/activity-18.html">
+    <meta property="og:type" content="website">
+    <link rel="canonical" href="https://avonci.net/games/activity-18">
+
+    <link rel="stylesheet" href="../style.css">
+
+    <link rel="icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+
+    <style>
+        .tool-card {
+            max-width: 640px !important;
+            width: 100% !important;
+            align-items: stretch !important;
+            text-align: left !important;
+            margin: 0 auto !important;
+        }
+
+        .step-box {
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            margin-top: 16px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .step-label {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .deck-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            width: 100%;
+        }
+
+        .mode-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            width: 100%;
+        }
+
+        .choice-btn {
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            padding: 14px 10px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text);
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+        }
+
+        .choice-btn:hover {
+            transform: translateY(-1px);
+            border-color: var(--primary);
+        }
+
+        .choice-btn.active {
+            background: var(--primary);
+            color: #06131f;
+            border-color: var(--primary);
+        }
+
+        .deck-meta {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 500;
+            opacity: 0.82;
+            margin-top: 4px;
+        }
+
+        .card-stage {
+            background: rgba(15, 23, 42, 0.88);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            margin-top: 18px;
+            text-align: center;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .badge-row {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .badge {
+            font-size: 0.78rem;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid var(--border);
+            color: var(--muted);
+        }
+
+        .phrase-box {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--primary);
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            margin: 10px 0 18px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.02);
+            transition: filter 0.2s ease;
+        }
+
+        .phrase-box.hidden-phrase {
+            filter: blur(10px);
+            user-select: none;
+        }
+
+        .action-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 12px;
+            width: 100%;
+        }
+
+        .tool-card button.secondary-btn {
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .tool-card button.primary-action {
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+        }
+
+        .timer-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .timer-readout {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .timer-controls button {
+            width: auto !important;
+            max-width: none !important;
+            margin: 0 !important;
+            padding: 8px 14px;
+            font-size: 0.85rem;
+        }
+
+        .hint-text {
+            font-size: 0.82rem;
+            color: var(--muted);
+            margin-top: 10px;
+        }
+
+        @media (max-width: 520px) {
+            .deck-grid,
+            .mode-grid,
+            .action-row {
+                grid-template-columns: 1fr;
+            }
+
+            .phrase-box {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <a href="../index.html" class="back">← Back</a>
+
+    <div class="tool-card">
+        <h1>Activity 18+</h1>
+        <p>Uporabite svojo ploščo, kocke in figurice – kartice pa vlecite tukaj. Najprej izberi kupček, nato način ugibanja.</p>
+
+        <!-- 1. KORAK: IZBOR KUPČKA -->
+        <div class="step-box">
+            <span class="step-label">1. Izberi kupček točk</span>
+            <div class="deck-grid">
+                <button type="button" class="choice-btn" id="deck-3" onclick="selectDeck(3)">
+                    3 Točke
+                    <span class="deck-meta" id="count-3">0 kartic</span>
+                </button>
+                <button type="button" class="choice-btn" id="deck-4" onclick="selectDeck(4)">
+                    4 Točke
+                    <span class="deck-meta" id="count-4">0 kartic</span>
+                </button>
+                <button type="button" class="choice-btn" id="deck-5" onclick="selectDeck(5)">
+                    5 Točk
+                    <span class="deck-meta" id="count-5">0 kartic</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 2. KORAK: IZBOR VRSTE UGIBANJA -->
+        <div class="step-box" id="modeSection" style="display: none;">
+            <span class="step-label">2. Izberi način ugibanja v kupčku <span id="activeDeckLabel"></span></span>
+            <div class="mode-grid">
+                <button type="button" class="choice-btn" id="mode-govor" onclick="selectMode('govor')">
+                    🗣️ Govor
+                </button>
+                <button type="button" class="choice-btn" id="mode-risanje" onclick="selectMode('risanje')">
+                    ✏️ Risanje
+                </button>
+                <button type="button" class="choice-btn" id="mode-pantomima" onclick="selectMode('pantomima')">
+                    🎭 Pantomima
+                </button>
+            </div>
+        </div>
+
+        <!-- PRIKAZ KARTICE -->
+        <div class="card-stage" id="cardStage" style="display: none;">
+            <div class="badge-row">
+                <span class="badge" id="badgePoints">Kupček: 3 točke</span>
+                <span class="badge" id="badgeMode">Način: Govor</span>
+                <span class="badge" id="badgeRemaining">Preostalo v kupčku: 0</span>
+            </div>
+
+            <div class="phrase-box" id="phraseDisplay">Izberi kupček in način</div>
+
+            <div class="action-row">
+                <button type="button" class="secondary-btn" id="toggleVisibilityBtn" onclick="toggleVisibility()">
+                    Skrij geslo
+                </button>
+                <button type="button" class="primary-action" id="nextCardBtn" onclick="drawNextCard()">
+                    Naslednje geslo
+                </button>
+            </div>
+
+            <div class="timer-bar">
+                <div>
+                    <span class="step-label" style="margin-bottom: 2px;">Časovnik</span>
+                    <div class="timer-readout" id="timerDisplay">60s</div>
+                </div>
+                <div class="timer-controls">
+                    <button type="button" class="secondary-btn" onclick="startTimer()">Start 60s</button>
+                    <button type="button" class="secondary-btn" onclick="resetTimer()">Ponastavi</button>
+                </div>
+            </div>
+
+            <div style="margin-top: 14px; text-align: right;">
+                <button type="button" class="secondary-btn" style="width: auto !important; padding: 8px 14px; font-size: 0.82rem;" onclick="resetAllDecks()">
+                    Premešaj vse kupčke znova
+                </button>
+            </div>
+        </div>
+
+        <p class="hint-text">
+            Namig: vsako potegnjeno geslo se v tej seji odstrani iz izbranega kupčka, da se ne ponavlja.
+        </p>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>© 2026 Avonci Tools. All rights reserved.</p>
+        </div>
+    </footer>
+</div>
+
+<script>
+    // Zbirka 18+ gesel po točkah (3, 4, 5) in načinih (govor, risanje, pantomima)
+    // Večinoma 2 besedi, vmes pa tudi 1 ali 3 besede
+    const MASTER_DECKS = {
+        3: {
+            govor: [
+                "Jutranja erekcija",
+                "Walk shame",
+                "Friendzone",
+                "Seksi spodnje perilo",
+                "Poredno sporočilo",
+                "Prvi poljub",
+                "Nočni obisk",
+                "Kratek zmenek",
+                "Zasebna zabava",
+                "Ljubezenski ugriz",
+                "Drzen pogled",
+                "Pijani pogovor"
+            ],
+            risanje: [
+                "Posteljne lisice",
+                "Tangice",
+                "Test nosečnosti",
+                "Kondom",
+                "Rdeče perilo",
+                "Vroča kopel",
+                "Šampanjec v postelji",
+                "Skrivni ključ",
+                "Zaprta vrata",
+                "Poljub na vrat",
+                "Masažno olje",
+                "Poreden nasmeh"
+            ],
+            pantomima: [
+                "Odpenjanje modrčka",
+                "Visoke pete",
+                "Iskanje kondoma",
+                "Spogledovanje v baru",
+                "Zaprta vrata spalnice",
+                "Skrivanje telefona",
+                "Nečaken poljub",
+                "Popravljanje srajce",
+                "Poreden namig",
+                "Hitra preobleka",
+                "Tiho prikradanje",
+                "Sramežljiv pogled"
+            ]
+        },
+        4: {
+            govor: [
+                "BDSM igra",
+                "Fetiš na stopala",
+                "Ghostanje po zmenku",
+                "Odprta zveza",
+                "Kama Sutra",
+                "Prijatelja z ugodnostmi",
+                "Dominantna vloga",
+                "Poredna fantazija",
+                "Skrivno dopisovanje",
+                "Pozni klic",
+                "Vloga učitelja",
+                "Prepovedana privlačnost"
+            ],
+            risanje: [
+                "Striper na drogu",
+                "Seksi pozo",
+                "Bič in lisice",
+                "Postelja v ogledalu",
+                "Šampanjec in jagode",
+                "Vroča predigra",
+                "Nočni klub",
+                "Igra vlog",
+                "Poreden kostum",
+                "Rdeča luč",
+                "Skrivni sef",
+                "Dvojni zmenek"
+            ],
+            pantomima: [
+                "Ples ob drogu",
+                "Hlinjenje orgazma",
+                "Maček po žuru",
+                "Snemanje posnetka",
+                "Slačenje nogavic",
+                "Vloga natakarja",
+                "Skrivni znak",
+                "Pijano iskanje ključev",
+                "Drzna poza",
+                "Poreden striptiz",
+                "Ujeti na delu",
+                "Nenaden obisk"
+            ]
+        },
+        5: {
+            govor: [
+                "Kriza srednjih let",
+                "Ojdipov kompleks",
+                "Edging",
+                "Svingerski klub",
+                "Trojček v postelji",
+                "Poredne sanje",
+                "Spolno prenosljiva bolezen",
+                "Tabu tema",
+                "Eksibicionizem",
+                "Skrita kamera",
+                "Poreden dogovor",
+                "Nenadna strast"
+            ],
+            risanje: [
+                "Trojček",
+                "Svingerska zabava",
+                "Poreden labirint",
+                "Tabu cona",
+                "Skriti fotoaparat",
+                "Vroča skrivnost",
+                "Nočna mora",
+                "Dvojno življenje",
+                "Prepovedan sad",
+                "Eksplozija strasti",
+                "Skrivni pakt",
+                "Divja noč"
+            ],
+            pantomima: [
+                "Prvič v svingerju",
+                "Prihod staršev v sobo",
+                "Striptiz z išiasom",
+                "Neroden trenutek",
+                "Skrivanje v omari",
+                "Nepričakovan vstop",
+                "Panika ob zvoncu",
+                "Prekinjen zmenek",
+                "Zamenjava vlog",
+                "Skrivni pobeg",
+                "Nerodna opravičila",
+                "Zadnji trenutek"
+            ]
+        }
+    };
+
+    let sessionDecks = {};
+    let currentPoints = null;
+    let currentMode = null;
+    let isHidden = false;
+
+    let timerSeconds = 60;
+    let timerInterval = null;
+
+    function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    function initSessionDecks() {
+        sessionDecks = {};
+        for (const pts of [3, 4, 5]) {
+            sessionDecks[pts] = {
+                govor: shuffleArray(MASTER_DECKS[pts].govor),
+                risanje: shuffleArray(MASTER_DECKS[pts].risanje),
+                pantomima: shuffleArray(MASTER_DECKS[pts].pantomima)
+            };
+        }
+        updateDeckCounts();
+    }
+
+    function updateDeckCounts() {
+        for (const pts of [3, 4, 5]) {
+            const totalLeft =
+                sessionDecks[pts].govor.length +
+                sessionDecks[pts].risanje.length +
+                sessionDecks[pts].pantomima.length;
+            document.getElementById(`count-${pts}`).innerText = `${totalLeft} gesel`;
+        }
+        if (currentPoints && currentMode) {
+            document.getElementById("badgeRemaining").innerText =
+                `Preostalo (${getModeLabel(currentMode)}): ${sessionDecks[currentPoints][currentMode].length}`;
+        }
+    }
+
+    function getModeLabel(mode) {
+        if (mode === "govor") return "Govor";
+        if (mode === "risanje") return "Risanje";
+        if (mode === "pantomima") return "Pantomima";
+        return "";
+    }
+
+    function selectDeck(points) {
+        currentPoints = points;
+        currentMode = null;
+
+        [3, 4, 5].forEach((p) => {
+            document.getElementById(`deck-${p}`).classList.toggle("active", p === points);
+        });
+
+        ["govor", "risanje", "pantomima"].forEach((m) => {
+            document.getElementById(`mode-${m}`).classList.remove("active");
+        });
+
+        document.getElementById("activeDeckLabel").innerText = `(${points} točke)`;
+        document.getElementById("modeSection").style.display = "block";
+        document.getElementById("cardStage").style.display = "none";
+        resetTimer();
+    }
+
+    function selectMode(mode) {
+        if (!currentPoints) return;
+        currentMode = mode;
+
+        ["govor", "risanje", "pantomima"].forEach((m) => {
+            document.getElementById(`mode-${m}`).classList.toggle("active", m === mode);
+        });
+
+        document.getElementById("cardStage").style.display = "block";
+        document.getElementById("badgePoints").innerText = `Kupček: ${currentPoints} točk`;
+        document.getElementById("badgeMode").innerText = `Način: ${getModeLabel(mode)}`;
+
+        drawNextCard();
+    }
+
+    function drawNextCard() {
+        if (!currentPoints || !currentMode) return;
+
+        const queue = sessionDecks[currentPoints][currentMode];
+        const phraseEl = document.getElementById("phraseDisplay");
+        const nextBtn = document.getElementById("nextCardBtn");
+
+        if (queue.length === 0) {
+            phraseEl.innerText = "Vsa gesla v tem kupčku in načinu so porabljena!";
+            nextBtn.disabled = true;
+            updateDeckCounts();
+            return;
+        }
+
+        nextBtn.disabled = false;
+        // Odstrani izbrano geslo iz nabora te seje, da se ne ponovi
+        const word = queue.pop();
+        phraseEl.innerText = word;
+
+        isHidden = false;
+        phraseEl.classList.remove("hidden-phrase");
+        document.getElementById("toggleVisibilityBtn").innerText = "Skrij geslo";
+
+        updateDeckCounts();
+        resetTimer();
+    }
+
+    function toggleVisibility() {
+        isHidden = !isHidden;
+        const phraseEl = document.getElementById("phraseDisplay");
+        const btn = document.getElementById("toggleVisibilityBtn");
+        phraseEl.classList.toggle("hidden-phrase", isHidden);
+        btn.innerText = isHidden ? "Pokaži geslo" : "Skrij geslo";
+    }
+
+    function startTimer() {
+        if (timerInterval) return;
+        if (timerSeconds <= 0) timerSeconds = 60;
+
+        timerInterval = setInterval(() => {
+            timerSeconds--;
+            document.getElementById("timerDisplay").innerText = `${timerSeconds}s`;
+
+            if (timerSeconds <= 0) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                document.getElementById("timerDisplay").innerText = "Čas je potekel!";
+            }
+        }, 1000);
+    }
+
+    function resetTimer() {
+        if (timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+        }
+        timerSeconds = 60;
+        document.getElementById("timerDisplay").innerText = "60s";
+    }
+
+    function resetAllDecks() {
+        initSessionDecks();
+        resetTimer();
+        if (currentPoints && currentMode) {
+            drawNextCard();
+        }
+    }
+
+    window.onload = initSessionDecks;
+</script>
+
+</body>
+</html>
